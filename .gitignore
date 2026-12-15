@@ -1,0 +1,20 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Downloaded on this computer (Python 3.12 and the wav2vec2 model)
+.python/
+models/
+
+# Test stories (voice-overs, reports, images)
+test/

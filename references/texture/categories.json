@@ -1,0 +1,51 @@
+{
+  "_note": "Video categories for the texture step. The AI matches the video's genre (from scenes.json) to the nearest category, then gives every beat one colour from that category's palette. 'about' says which stories fit. Each palette colour has 'mood' (when to use it), 'colour' (the corner glow) and 'dark' (the tinted black it fades into). 'texture' is used for the whole video (smoke, paper, frosted_glass, canvas). 'accent' is for later steps (titles, highlights). Keep 3-4 colours per palette. Add a category or colour by adding an entry.",
+
+  "crime": {
+    "about": "Crime, murder, police cases, scams, investigations, danger and suspense.",
+    "texture": "smoke",
+    "accent": "#ff5a6a",
+    "palette": {
+      "danger":  {"mood": "violence, threat, the crime itself, a shocking reveal", "colour": "#7a1022", "dark": "#0d0205"},
+      "tension": {"mood": "fear, suspense, a chase, something about to happen",     "colour": "#5e1830", "dark": "#0c0307"},
+      "mystery": {"mood": "unknowns, secrets, clues, how it was done",              "colour": "#3e1f6e", "dark": "#07040f"},
+      "sad":     {"mood": "victims, loss, aftermath, a quiet ending",               "colour": "#2c3a5a", "dark": "#05070c"}
+    }
+  },
+
+  "news_politics": {
+    "about": "News, politics, government, army, countries, money systems, business and reports.",
+    "texture": "paper",
+    "accent": "#f2c14e",
+    "palette": {
+      "serious": {"mood": "facts, background, how a system works, plain reporting", "colour": "#2a4e74", "dark": "#04070d"},
+      "power":   {"mood": "leaders, the state, army, big money, authority",          "colour": "#3a3f4a", "dark": "#060709"},
+      "shock":   {"mood": "a twist, breaking news, a surprising number",             "colour": "#7a2a0c", "dark": "#0e0402"},
+      "sad":     {"mood": "people hurt, crisis, loss",                               "colour": "#2c3a5a", "dark": "#05070c"}
+    }
+  },
+
+  "science_body": {
+    "about": "Science, the human body, health, sleep, the brain, nature, technology and how things work.",
+    "texture": "frosted_glass",
+    "accent": "#5ad1ff",
+    "palette": {
+      "science":   {"mood": "explaining how something works",         "colour": "#1a3a8c", "dark": "#03060f"},
+      "curiosity": {"mood": "a question, a hook, something surprising", "colour": "#0f5a6a", "dark": "#020a0c"},
+      "mystery":   {"mood": "the unknown, a strange effect",          "colour": "#3e1f6e", "dark": "#07040f"},
+      "hope":      {"mood": "solutions, tips, good news, the fix",     "colour": "#1f5e3a", "dark": "#030a06"}
+    }
+  },
+
+  "emotional_human": {
+    "about": "Human stories, family, relationships, struggle, inspiration and success.",
+    "texture": "canvas",
+    "accent": "#ffc27a",
+    "palette": {
+      "warm":    {"mood": "love, family, kindness, memories", "colour": "#8a3f18", "dark": "#0e0502"},
+      "sad":     {"mood": "pain, struggle, loss",             "colour": "#2c3a5a", "dark": "#05070c"},
+      "hope":    {"mood": "turning point, a way out",         "colour": "#1f5e3a", "dark": "#030a06"},
+      "victory": {"mood": "success, winning, the big moment", "colour": "#7a5a10", "dark": "#0d0902"}
+    }
+  }
+}

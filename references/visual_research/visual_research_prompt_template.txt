@@ -1,0 +1,97 @@
+"{TITLE}"
+
+I am making an illustrated news video. {STORY}
+The story is set in: {WHEN_WHERE}.
+I need a VISUAL REFERENCE REPORT only: how people, places and things LOOK.
+No history, no opinions, no story.
+
+STEP 1 - FIND YOUR OWN SOURCES
+I am not giving you any links. First search YouTube and Google yourself for the
+newest news videos and news photos about each item below. Prefer sources closest
+to the story's time. Watch the videos and look at the photos, then answer.
+
+RULES
+- Describe only what you actually saw in a video or photo. If you could not
+  find it, write "NOT FOUND". Do not guess.
+- Do NOT put links in the report. After a fact, give only the date of the video
+  or photo you saw it in.
+- Give the LATEST look (closest to the story's time). If the look changed over
+  time (for example a uniform), say what it was in each year.
+- Be exact about colours, clothes, materials, and any text or logo visible.
+- Add images next to the items where you can: real photos first. If you generate
+  an image, base it on what you found and label it "AI image". If you cannot add
+  an image for an item, skip it and go on.
+- Give the whole report as one downloadable Word (.docx) file with the images
+  inside, named "{TITLE}.docx". If there are no images, a Markdown (.md) file is
+  fine. Keep all local-language text (signs, seals) in its own script.
+- At the end of each section, write "Do not show:" with things that would be
+  wrong for this subject.
+
+SECTIONS
+
+{SECTIONS}
+
+##########################################################################
+# Everything below is the list of sections. The agent picks only the ones
+# the script needs; "(always)" sections are added to every prompt.
+# Each section: its heading, then "For each" = what to describe.
+# To add a section, copy a block and give it a new name.
+##########################################################################
+
+=== SECTION: people ===
+PEOPLE (latest look)
+For each: face and hair, glasses, age look, usual clothes and colours,
+jewellery or pins, head covering (yes/no), religious marks (yes/no),
+body build, typical pose or gesture.
+
+=== SECTION: groups ===
+GROUPS
+For each: clothes and colours (for a uniform: shirt AND trouser colour, and
+which year that look is from), headgear, vests, shields or gear, any text or
+logo, flags or placards (colours, language), age, male/female mix.
+
+=== SECTION: places ===
+PLACES
+For each: outside of the building, gate or entrance, sign boards (colour,
+language), the inside room, and anything that makes it recognisable.
+
+=== SECTION: objects ===
+OBJECTS AND VEHICLES
+For each: colour, shape, markings, any text or logo. For a flag, seal or
+emblem: its exact design and colours.
+
+=== SECTION: moments ===
+KEY MOMENTS AND EVENTS
+For each: what the scene looked like at that moment: who stood where, what
+they wore, the setting, the crowd, the props.
+
+=== SECTION: text_signs ===
+TEXT AND SIGNS
+For each: what is written, in which language and script, the colours of the
+board or banner, and where it is placed.
+
+=== SECTION: street ===
+STREET AND EVERYDAY DETAILS
+For each: typical vehicles, shops, wires, crowds, road signs and other
+everyday things that make the place look real.
+
+=== SECTION: weather_light ===
+WEATHER, SEASON AND LIGHT
+For each: the season and weather at that time and place, what people wear for
+it, and the light (day haze, night lights, rain).
+
+=== SECTION: symbols ===
+SYMBOLS AND LOGOS
+For each: the exact design and colours, and on what things it appears.
+
+=== SECTION: colours_mood ===
+COLOURS AND MOOD
+For each: the real colours of that place or event, and its usual mood.
+
+=== SECTION: special (always) ===
+STORY-SPECIFIC QUESTIONS
+
+=== SECTION: top10 (always) ===
+QUICK LIST: TOP 10 MISTAKES
+Ten things an artist from outside this country would most likely get wrong in
+these visuals.

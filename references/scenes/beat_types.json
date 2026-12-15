@@ -1,0 +1,21 @@
+{
+  "_note": "Beat types for the scenes step. Every beat gets exactly one type from this list. If no type fits exactly, pick the nearest one; never invent a type. To add a type, add a new line here: the scenes agent, the scripts and later agents all read this file.",
+
+  "hook": "The opening seconds that stop the scroll. It drops the viewer into a shocking moment, a relatable feeling or a big question, before any explanation. Its job is to make the viewer need to keep watching. Example: 'Sleep is just about to come and suddenly you feel you are falling.'",
+
+  "context": "Background the viewer needs before the story makes sense: who, where, when, what the thing is called, how common it is, key numbers and facts. It sets the ground calmly, without drama or reveals. Example: 'This is called a hypnic jerk; about 70 percent of people feel it.'",
+
+  "story": "Events told in time order: what happened first, then next, then after that. Used for news, crime and real-life cases where the narration walks through a sequence of events. Example: 'On 3 December she comes to the bank; the staff ask her to wait 10 minutes; she starts shouting.'",
+
+  "explain": "How or why something works: the mechanism, process or reason behind it, told step by step so the viewer understands. It answers the question the hook raised. Example: 'As sleep comes, muscles relax, and a signal in the brain misfires.'",
+
+  "twist": "A surprise, a strange detail or a turn the viewer did not expect: a hidden fact, a reversal, a mystery or a teaser held for later. It resets attention in the middle of the video. Example: 'But many people also see a flash of light or hear a bang that never happened.'",
+
+  "impact": "What it means or what it leads to: consequences, risks, stakes, reactions, who is affected and how much. It shows why the topic matters to people or to the viewer. Example: 'The video went viral and the officer was suspended within a day.'",
+
+  "conclusion": "The answer, verdict or wrap-up: the final outcome of a case, the main takeaway, or a reassurance that closes the explanation. It ties the story together before the ending. Example: 'So this jerk is not a disease; it is your brain trying to protect you.'",
+
+  "tips": "Practical advice the viewer can act on: what to do, what to avoid, how to stay safe or fix the problem. Example: 'Keep a fixed bedtime and have your last tea or coffee eight hours before sleep.'",
+
+  "cta": "The closing ask to the viewer: comment, share, follow, or answer a question. It turns the viewer from watching to responding. Example: 'When did you last feel this jerk? Tell us in the comments.'"
+}

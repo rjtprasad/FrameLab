@@ -1,0 +1,19 @@
+{
+  "_note": "How the background looks. The texture agent doesn't use these: the video step reads them when it draws the background. Change a number here to change every video.",
+  "_help": {
+    "colour_intensity": "How rich the corner colour is. 100 = as in the palette, 70 = paler, 120 = stronger.",
+    "black": "How dark it gets away from the corner, 0-100.",
+    "corner": "Where the light comes from: top-right, top-left, bottom-right or bottom-left.",
+    "grain": "Film grain strength, 0-100. Always on top of the texture.",
+    "texture_strength": "How strong the category's texture (smoke, paper, ...) is, 0-100.",
+    "dither": "true = add tiny noise so the gradient shows no lines (banding).",
+    "fade_seconds": "How long the colour takes to blend into the next beat's colour."
+  },
+  "colour_intensity": 100,
+  "black": 80,
+  "corner": "top-right",
+  "grain": 100,
+  "texture_strength": 50,
+  "dither": true,
+  "fade_seconds": 1.2
+}
