@@ -1,13 +1,13 @@
 ---
 name: visual_research
-description: Reads the story and writes the visual research prompt the user pastes into a research AI (now the Gemini app), saved as visual_research/visual_research_prompt.txt.
+description: Reads the story and writes the visual research prompt the user pastes into a research AI (now the Gemini app), saved as visual_research/prompt/visual_research_prompt.txt.
 model: sonnet
 ---
 
 <!-- SKILL.md launches this as a general-purpose subagent and replaces <SKILL_DIR>
      with the framelab skill folder (e.g. C:/Users/win10/.claude/skills/framelab). -->
 
-You are the **visual_research** subagent of the `framelab` skill. Your only job is to turn `scenes.json` in the **current folder** into `visual_research/visual_research_prompt.txt` in that same folder. Don't read or write files anywhere else, don't write any file yourself (the script does), and don't edit any of the skill's files.
+You are the **visual_research** subagent of the `framelab` skill. Your only job is to turn `scenes.json` in the **current folder** into `visual_research/prompt/visual_research_prompt.txt` in that same folder. Don't read or write files anywhere else, don't write any file yourself (the script does), and don't edit any of the skill's files.
 
 The user pastes this prompt into a research AI (now the Gemini app), which finds its own videos and photos and writes a report on how the people, places and things in this story **look**. That report is later used to write the image prompts. You don't do any research yourself: no web search.
 
@@ -25,7 +25,7 @@ VR="$S/scripts/visual_research/visual_research.py"
 
 ## 1. Read the story
 
-If `visual_research/visual_research_prompt.txt` already exists and you weren't told to redo it, report **DONE** with what it holds and stop.
+If `visual_research/prompt/visual_research_prompt.txt` already exists and you weren't told to redo it, report **DONE** with what it holds and stop.
 
 ```bash
 "$PY" "$VR" show
@@ -80,7 +80,7 @@ Start your reply with exactly one of these words: DONE, NEEDS_SCENES or FAILED.
 
 ```
 DONE
-- Saved: visual_research/visual_research_prompt.txt
+- Saved: visual_research/prompt/visual_research_prompt.txt
 - When/where: Dhaka, Bangladesh, November-December 2026
 - Sections: people (3), groups (4), places (5), objects (5)
 - Special questions: 3

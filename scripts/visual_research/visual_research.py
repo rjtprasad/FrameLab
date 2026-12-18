@@ -13,7 +13,7 @@ now the Gemini app). Run it from the video's folder:
 
 show   prints the story (script, genre, beats and scene ideas) and the sections the AI can pick.
 build  fills the template (references/visual_research/visual_research_prompt_template.txt) with
-       the plan and saves visual_research/visual_research_prompt.txt. Sections are written in the
+       the plan and saves visual_research/prompt/visual_research_prompt.txt. Sections are written in the
        template's order; "(always)" sections are added to every prompt.
 
 Output (first word):
@@ -31,7 +31,7 @@ from pathlib import Path
 
 # ---- Settings ----
 SCENES_FILE = "scenes.json"                       # input, in the video's folder (from Step 2)
-OUT_DIR = "visual_research"                       # output folder, in the video's folder
+OUT_DIR = "visual_research/prompt"                # output folder, in the video's folder (the report goes in visual_research/report/)
 PROMPT_FILE = f"{OUT_DIR}/visual_research_prompt.txt"
 TEMPLATE_FILE = (Path(__file__).resolve().parents[2] / "references" / "visual_research"
                  / "visual_research_prompt_template.txt")
@@ -179,7 +179,7 @@ def main():
         for m in errors:
             print(f"  - {m}")
         sys.exit(1)
-    Path(OUT_DIR).mkdir(exist_ok=True)
+    Path(OUT_DIR).mkdir(parents=True, exist_ok=True)
     Path(PROMPT_FILE).write_text(make_prompt(plan, sc, main_text, sections), encoding="utf-8")
     picked = [s["key"] for s in sections if s["key"] in plan["sections"]]
     print(f"DONE {PROMPT_FILE}: sections {', '.join(picked)}; "

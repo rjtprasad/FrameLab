@@ -82,19 +82,68 @@ Output of this step:
    - `prompt`: the full text of that file after the frontmatter, with every `<SKILL_DIR>` replaced by the real SKILL_DIR path, followed by the line: "Write the visual research prompt for the story in the current directory: <current working directory>."
 
 Then act on the first word of its reply:
-- **DONE**: show the user its summary, then **stop and wait**. Tell the user, in these words or close to them: "The prompt is ready: `visual_research/visual_research_prompt.txt`. Copy all of it into your research AI (now the Gemini app) — no links needed, it finds its own sources. It gives the report as a `.docx` file (with images) or a `.md` file: download it into the `visual_research/` folder, then say continue."
+- **DONE**: show the user its summary, then **stop and wait**. Tell the user, in these words or close to them: "The prompt is ready: `visual_research/prompt/visual_research_prompt.txt`. Copy all of it into your research AI (now the Gemini app) — no links needed, it finds its own sources. It gives the report as a `.docx` file (with images) or a `.md` file: download it into the `visual_research/report/` folder, then say continue."
 - **NEEDS_SCENES**: run Step 2 first, then Step 4 again.
 - **FAILED**: show the problem, then stop.
 
-When the user says continue: look in `visual_research/` for a `.docx` or `.md` file. If there is one, that is the report: go on to the next step. If there is only a PDF or other file, ask the user for the `.docx` or `.md` version instead (a PDF loses the local-script text), and wait again. If there is nothing, remind the user to put the report there, and wait again.
+When the user says continue: look in `visual_research/report/` for a `.docx` or `.md` file. If there is one, that is the report: go on to the next step. If there is only a PDF or other file, ask the user for the `.docx` or `.md` version instead (a PDF loses the local-script text), and wait again. If there is nothing, remind the user to put the report there, and wait again.
 
 To redo it (for example "ask about the airport too"), re-run Step 4, pass the user's wish on to the subagent, and tell it to rebuild with `--force`.
 
 The AI picks only the sections and items this script's scenes need (people, groups, places, objects, key moments, text and signs, street details, weather and light, symbols, colours and mood) and 2–5 story-specific questions; the script adds the title, the rules, what to describe for each section and the Top 10 mistakes. No web search happens in this step: the research is done by the user's research AI. Claude doesn't search the web after the report arrives either: the report is the only source for the looks in the image prompts.
 
 Output of this step:
-- `visual_research/visual_research_prompt.txt`: the prompt for the research AI. The report it asks for is titled "Visual Research of <script name>".
-- Later, from the user: the research report as a `.docx` (with images) or `.md` file in `visual_research/` (any name). Images labelled "AI image" are only a hint of the look; where they differ from the text, trust the text. It only supports the image prompts: the images must look right for the place and time, not match every detail, so items marked NOT FOUND are fine.
+- `visual_research/prompt/visual_research_prompt.txt`: the prompt for the research AI. The report it asks for is titled "Visual Research of <script name>".
+- Later, from the user: the research report as a `.docx` (with images) or `.md` file in `visual_research/report/` (any name). Images labelled "AI image" are only a hint of the look; where they differ from the text, trust the text. It only supports the image prompts: the images must look right for the place and time, not match every detail, so items marked NOT FOUND are fine.
+
+## Step 5: Write the image prompts (`image_prompt`)
+
+1. Read `SKILL_DIR/agents/image_prompt.md`.
+2. Launch a subagent with the Agent tool:
+   - `subagent_type`: `general-purpose`
+   - `model`: `opus`
+   - `prompt`: the full text of that file after the frontmatter, with every `<SKILL_DIR>` replaced by the real SKILL_DIR path, followed by the line: "Write the image prompts for the story in the current directory: <current working directory>."
+
+Then act on the first word of its reply:
+- **DONE**: show the user its summary, then tell them, in these words or close to them: "`image_prompts/prompts.txt` is ready: make the images with your extension." This is the end of Step 5: don't wait and don't go on. The user runs the next step (image processing) separately, later.
+- **NEEDS_SCENES**: run Step 2 first, then Step 5 again.
+- **NEEDS_REPORT**: show its message and ask the user to put the visual report (`.docx` or `.md`, any name) in `visual_research/report/`, then stop.
+- **FAILED**: show the problem, then stop.
+
+To redo the prompts (for example "make Hasina younger" or "use fewer props"), re-run Step 5, pass the user's wish on to the subagent, and tell it to rebuild with `--force`. To change only the style, size or resolution of every image, the user edits `config/image_style.json`; then run `"$PY" SKILL_DIR/scripts/image_prompt/image_prompt.py restyle` in the video's folder (no subagent needed). After changing a character's `look` in `image_prompts.json` by hand, run `restyle` too.
+
+The AI reads `scenes.json` and only the text of the visual report (`visual_research/report/`, `.docx` or `.md`), and decides the characters, the images and the scene map. The script puts the style from `config/image_style.json` at the start of every prompt, adds each character's look to its props, checks the plan and saves the files. Its hard rules: no text in images except short text on a real thing (a sign, a stamp), always in simple English even when the real text is in another language (it is an explainer video for everyone), only light gore, real people by look only (never their name), and every scene has a background, a prop, or both.
+
+Output of this step (in `image_prompts/`):
+- `image_prompts.json`: `project`, `report` (the report's file name), `characters` (each with `look` and `avoid`), `images` and `scenes`. Each image has `id` (a number 1, 2, 3 ... in the order the images first appear in the video; the script gives it), `name` (its file name later: `bg_...` for a background, `prop_...` for a prop), `type`, `aspect_ratio`, `resolution`, `character`, `subject`, `avoid` and the full `prompt` (style + subject + look + avoid). Each scene has `scene` (its number in scenes.json), `background` (an image name, or `null`: use the texture from Step 3) and `props` (image names). An image can be used in many scenes. The image processing step and the editor read it.
+- `prompts.txt`: one line per image for the user's extension: `id | name | aspect_ratio | resolution | prompt`. The extension saves each image as `<name>.png`.
+
+## Steps 6 and 7: Captions and on-screen titles (`captions`, `titles`)
+
+They need only Steps 1–3 (`transcript.json`, `scenes.json`, `textures.json`), not the images, and don't depend on each other. Run them when the user asks (for example after Step 5). Launch **both subagents in the same message**, so they run at the same time:
+
+1. Read `SKILL_DIR/agents/captions.md` and `SKILL_DIR/agents/titles.md`.
+2. Launch two subagents with the Agent tool, each with `subagent_type`: `general-purpose` and `model`: `sonnet`:
+   - captions: the full text of `captions.md` after the frontmatter, with every `<SKILL_DIR>` replaced by the real SKILL_DIR path, followed by the line: "Make the captions for the story in the current directory: <current working directory>."
+   - titles: the full text of `titles.md` after the frontmatter, the same way, followed by the line: "Make the on-screen titles for the story in the current directory: <current working directory>."
+
+Then act on the first word of each reply:
+- **DONE**: show the user its summary (for titles, its table).
+- **NEEDS_TRANSCRIPT** / **NEEDS_SCENES** / **NEEDS_TEXTURES**: run Step 1 / 2 / 3 first, then that step again.
+- **FAILED**: show the problem, then stop.
+
+When both are DONE, build the preview (no subagent; temporary, until the editor exists) in the video's folder with `"$PY" SKILL_DIR/scripts/preview/build_preview.py` (`$PY` as in the agents' setup: the skill's `.venv` Python), and tell the user to open `preview.html`: it plays the voice-over with the background, the titles and the captions.
+
+To redo one of them (for example "fewer titles" or "write 'hai' as 'h'"), re-run only that step, pass the user's wish on to the subagent, and tell it to rebuild with `--force`; then build the preview again. To change only the look (fonts, sizes, colours, positions), the user edits `config/caption_style.json` or `config/title_style.json` and the preview is built again (no subagent). To change the language, a page setting or a title limit, edit the config, then redo that step with `--force`.
+
+Captions: the AI writes every spoken word in the caption language (`language` in `config/caption_style.json`; default `hinglish`: English letters, English words in English spelling, numbers as digits), keyed by its word number. The script times every word from `transcript.json` (a very short word borrows time from its neighbours, so its highlight shows) and cuts the words into pages: the words shown together, up to 2 lines of 3–4 words; a new page after every pause, sentence end and scene end. On screen: bottom center, white, the word being spoken in yellow and a little bigger.
+
+Titles: the AI picks the important moments (about one title every 2–3 scenes), writes a short title for each in the title language (`language` in `config/title_style.json`; default `english`), says by word number when it comes and goes, and gives it one big line, or one big and one small line in the order it chooses, and the colour `white` or `beat`. Its hard rules: nothing that isn't in the narration at that moment, short, one title at a time. The script times them (at least `min_seconds` on screen), makes them CAPITALS and turns `beat` into a light shade of the beat's texture colour, only if that colour is warm (a cool one stays white). On screen: top-left, never wider than 75% of the screen, with a shadow.
+
+Output of these steps:
+- `captions.json`: `project`, `language`, `total_words`, `total_caption_words`, `total_pages`, `time_fixes` and `pages`. Each page has `page`, `scene`, `start`, `end` and `lines`; each line is a list of caption words, each with `text`, `start`/`end` (when it is highlighted) and `words` (its word numbers in `transcript.json`).
+- `titles.json`: `project`, `language`, `total_titles` and `titles`. Each title has `id`, `scene`, `beat`, `start`, `end`, `from_word`, `to_word`, `lines` (top to bottom, each with `text` and `size`: `big` or `small`), `colour` (`white` or `beat`) and `hex`.
+- `preview.html` (temporary): the voice-over with the background, titles and captions; click a scene in the list to jump to it. It uses the font files in `assets/fonts/`, so it works offline.
 
 ## Files in this skill
 
@@ -120,6 +169,17 @@ Output of this step:
 - `agents/visual_research.md`: instructions for the Step 4 subagent.
 - `references/visual_research/visual_research_prompt_template.txt`: the fixed part of the research prompt (rules) and the list of sections the AI can pick, each with what to describe. Change the wording here; add a section by copying a block.
 - `scripts/visual_research/visual_research.py`: `show` prints the story and the sections for the AI; `build` fills the template with the AI's plan and saves the prompt.
+- `agents/image_prompt.md`: instructions for the Step 5 subagent.
+- `config/image_style.json`: for backgrounds and for props, the aspect ratio, resolution and style text every prompt starts with. Change it, then run `restyle`.
+- `scripts/image_prompt/image_prompt.py`: `show` prints the story, the scenes, the report's text and the style for the AI; `build` checks the AI's plan and saves `image_prompts.json` and `prompts.txt`; `restyle` rebuilds every prompt from `config/image_style.json`.
+- `agents/captions.md`: instructions for the Step 6 subagent.
+- `config/caption_style.json`: the caption language, how words are cut into pages, and the caption look (font, size, colours, outline, position).
+- `scripts/captions/captions.py`: `show` prints the language and every scene's numbered words; `build` checks the AI's words, times them, cuts them into pages and saves `captions.json`.
+- `agents/titles.md`: instructions for the Step 7 subagent.
+- `config/title_style.json`: the title language, word limits, times, colour rules and the title look (font, sizes, position, shadow).
+- `scripts/titles/titles.py`: `show` prints the limits, the beats (with their title shade) and the scenes with numbered words; `build` checks the AI's titles, times and colours them and saves `titles.json`.
+- `assets/fonts/`: the font files the titles (`Anton-Regular.ttf`) and captions (`Poppins-ExtraBold.ttf`) use, each with its license (`*-OFL.txt`: free to use, keep it next to the font when sharing the skill). The configs point to them with `font_file` (the only font setting); to change a font, add its file here and change `font_file`.
+- `scripts/preview/build_preview.py`: temporary, until the editor exists: writes `preview.html` from textures.json, captions.json, titles.json and the voice-over.
 - `utils/wav2vec2_align.py`: only the wav2vec2 alignment (through whisperx) and its settings (model, language).
 - `models/`: the wav2vec2 model, downloaded the first time Step 1 runs.
 - `.env`: holds API keys with a service prefix, for later steps (Step 1 doesn't need one). Created by the user and never shared.

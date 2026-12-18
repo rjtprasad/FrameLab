@@ -1,0 +1,18 @@
+{
+  "_note": "Step 5: how every image prompt starts. Change it here, then run in the story's folder: python <SKILL_DIR>/scripts/image_prompt/image_prompt.py restyle. Every prompt is rebuilt with the new settings (no AI needed).",
+  "_help": {
+    "aspect_ratio": "What the extension picks on the image site (e.g. 1:1, 9:16).",
+    "resolution": "What the extension picks on the image site (e.g. 1K, 2K).",
+    "style": "The text put at the start of every prompt of that type."
+  },
+  "background": {
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "style": "Square 1:1 canvas. The picture is a vertical 9:16 panel in the exact centre, filling the full height from top to bottom. The areas to the left and right of the panel are solid pure black (#000000): completely empty, no picture, no texture, no text. Inside the panel: a hand-drawn editorial illustration with rich saturated colours, strong contrast, deep shadows, bold ink outlines and visible paper grain. Not photoreal, not 3D, not cartoonish. Empty background: no people, no animals, no text except what is described. Keep the lower middle of the panel open and simple."
+  },
+  "prop": {
+    "aspect_ratio": "1:1",
+    "resolution": "2K",
+    "style": "Square 1:1 image. ONE single sticker-style cut-out in the centre, drawn as a hand-drawn editorial illustration with rich saturated colours, strong contrast, deep shadows and bold ink outlines, realistic adult proportions (not photoreal, not 3D, not cartoonish). It has a thin white paper edge all around its outline and a soft drop shadow. The whole subject fits inside the frame with clear empty margin on every side. Background is plain flat mid-grey (#808080): no scenery, no floor, no text."
+  }
+}
